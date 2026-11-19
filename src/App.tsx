@@ -1,11 +1,11 @@
 import './App.css'
-import Rental from "./pages/rental";
+import Login from './pages/login';
 
 function App() {
 
   return (
     <>
-      <Rental/>
+      <Login/>
     </>
   )
 }
