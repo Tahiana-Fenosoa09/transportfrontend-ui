@@ -1,57 +1,67 @@
+import { useState } from 'react';
+import CarCard from '../components/carCard';
 
 function Rental() {
+
+    const [availableCars, setAvailableCars] = useState([
+        {
+            "immatriculation_number": "TAA-1234",
+            "model": "Corolla",
+            "brand": "Toyota",
+            "number_of_seats": 5,
+            "description": "New brand car, good for long trips",
+            "color": 'white'
+        },
+        {
+            "immatriculation_number": "TAA-1234",
+            "model": "Corolla",
+            "brand": "Toyota",
+            "number_of_seats": 5,
+            "description": "New brand car, good for long trips",
+            "color": 'white'
+        },
+        {
+            "immatriculation_number": "TAA-1234",
+            "model": "Corolla",
+            "brand": "Toyota",
+            "number_of_seats": 5,
+            "description": "New brand car, good for long trips",
+            "color": 'white'
+        },
+        {
+            "immatriculation_number": "TAA-1234",
+            "model": "Corolla",
+            "brand": "Toyota",
+            "number_of_seats": 5,
+            "description": "New brand car, good for long trips",
+            "color": 'white'
+        },
+        {
+            "immatriculation_number": "TAA-1234",
+            "model": "Corolla",
+            "brand": "Toyota",
+            "number_of_seats": 5,
+            "description": "New brand car, good for long trips",
+            "color": 'white'
+        }
+    ]);
+
+    const availableCarsGrid = availableCars.map((cars) => {
+        return <CarCard immatriculation_number={cars.immatriculation_number} color={cars.color} model={cars.model} brand={cars.brand}
+            description={cars.description}
+            number_of_seats={cars.number_of_seats} />
+    });
     return (
         <>
             <section className="w-full h-screen scroll-auto flex justify-center">
 
                 <div className="w-[90%] h-full flex flex-col gap-1 p-2">
                     <div className="w-full h-[7%]">
-                        <h2 className="text-2xl font-medium">Available Cars</h2>
+                        <h2 className="text-3xl font-medium">Available Cars</h2>
                     </div>
 
                     <div className="w-full h-full grid grid-cols-1 lg:grid-cols-3 gap-10">
-                        <div className=" h-[30vh] p-2 flex flex-col gap-4 shadow rounded-xl">
-                            <div className="w-full h-[80%] flex gap-5">
-                                <div className="h-full w-1/2 bg-black rounded-xl">
-                                    <img src="" alt="" className="w-full h-full rounded-xl"/>
-                                </div>
-                                <div className="h-full w-1/2 flex flex-col gap-2">
-                                    <h2 className="text-xl font-medium">Rental price</h2>
-                                    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Tempora quae reiciendis modi eveniet distinctio doloremque quis, accusantium doloribus culpa deleniti!</p>
-                                </div>
-                            </div>
-                            <div className="w-full h-[20%]">
-                                <button className="w-full h-full bg-black rounded-xl font-medium text-white">Book</button>
-                            </div>
-                        </div>
-                        <div className=" h-[30vh] p-2 flex flex-col gap-4 shadow rounded-xl">
-                            <div className="w-full h-[80%] flex gap-5">
-                                <div className="h-full w-1/2 bg-black rounded-xl">
-                                    <img src="" alt="" className="w-full h-full rounded-xl"/>
-                                </div>
-                                <div className="h-full w-1/2 flex flex-col gap-2">
-                                    <h2 className="text-xl font-medium">Rental price</h2>
-                                    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Tempora quae reiciendis modi eveniet distinctio doloremque quis, accusantium doloribus culpa deleniti!</p>
-                                </div>
-                            </div>
-                            <div className="w-full h-[20%]">
-                                <button className="w-full h-full bg-black rounded-xl font-medium text-white">Book</button>
-                            </div>
-                        </div>
-                         <div className=" h-[30vh] p-2 flex flex-col gap-4 shadow rounded-xl">
-                            <div className="w-full h-[80%] flex gap-5">
-                                <div className="h-full w-1/2 bg-black rounded-xl">
-                                    <img src="" alt="" className="w-full h-full rounded-xl"/>
-                                </div>
-                                <div className="h-full w-1/2 flex flex-col gap-2">
-                                    <h2 className="text-xl font-medium">Rental price</h2>
-                                    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Tempora quae reiciendis modi eveniet distinctio doloremque quis, accusantium doloribus culpa deleniti!</p>
-                                </div>
-                            </div>
-                            <div className="w-full h-[20%]">
-                                <button className="w-full h-full bg-black rounded-xl font-medium text-white">Book</button>
-                            </div>
-                        </div>
+                        {availableCarsGrid}
                     </div>
                 </div>
             </section>
