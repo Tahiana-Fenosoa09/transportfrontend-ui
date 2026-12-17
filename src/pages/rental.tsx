@@ -1,55 +1,34 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import CarCard from '../components/carCard';
+import { fetchData } from '../data/rentaldata';
+import type { CarInterface } from '../model/interface';
 
 function Rental() {
 
-    const [availableCars, setAvailableCars] = useState([
-        {
-            "immatriculation_number": "TAA-1234",
-            "model": "Corolla",
-            "brand": "Toyota",
-            "number_of_seats": 5,
-            "description": "New brand car, good for long trips",
-            "color": 'white'
-        },
-        {
-            "immatriculation_number": "TAA-1234",
-            "model": "Corolla",
-            "brand": "Toyota",
-            "number_of_seats": 5,
-            "description": "New brand car, good for long trips",
-            "color": 'white'
-        },
-        {
-            "immatriculation_number": "TAA-1234",
-            "model": "Corolla",
-            "brand": "Toyota",
-            "number_of_seats": 5,
-            "description": "New brand car, good for long trips",
-            "color": 'white'
-        },
-        {
-            "immatriculation_number": "TAA-1234",
-            "model": "Corolla",
-            "brand": "Toyota",
-            "number_of_seats": 5,
-            "description": "New brand car, good for long trips",
-            "color": 'white'
-        },
-        {
-            "immatriculation_number": "TAA-1234",
-            "model": "Corolla",
-            "brand": "Toyota",
-            "number_of_seats": 5,
-            "description": "New brand car, good for long trips",
-            "color": 'white'
-        }
-    ]);
+    const [availableCars, setAvailableCars] = useState<CarInterface[]>([]);
+
+    useEffect(()  => {
+        const loadingData = async () =>{
+
+            try {
+    
+                const cars = await fetchData();
+    
+                if (cars !== undefined) {
+                    setAvailableCars(cars);
+                }
+
+                console.log(cars);
+            } catch (error) {
+                throw new Error(`error is ${error}`);
+            }
+        }; 
+
+        loadingData();
+    }, []);
 
     const availableCarsGrid = availableCars.map((cars) => {
-        return <CarCard immatriculation_number={cars.immatriculation_number} color={cars.color} model={cars.model} brand={cars.brand}
-            description={cars.description}
-            number_of_seats={cars.number_of_seats} />
+        return <CarCard carImmatriculationNumber={cars.carImmatriculationNumber} carBrand={cars.carImmatriculationNumber} carColor={cars.carColor} carDescription={cars.carDescription} carModel={cars.carModel} carSitsNumber={cars.carSitsNumber} />
     });
     return (
         <>

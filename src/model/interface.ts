@@ -3,5 +3,6 @@ export interface CarInterface {
     carModel: string , 
     carBrand: string , 
     carSitsNumber: number , 
-    carColor: string 
+    carColor: string , 
+    carDescription: string 
 }
